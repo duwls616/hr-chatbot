@@ -16,17 +16,16 @@ def get_retrieved_answer(q: str):
     )
 
     database = Chroma(
-        collection_name='chroma-tax',
+        collection_name='groupware-docs',
         persist_directory="./chroma",
         embedding_function=cached_embedding
     )
 
     #연관데이터 검색
-    #ex) query = '연봉 5천만원인 직장인의 소득세는 얼마인가요?'
     retrieved_docs = database.similarity_search(q, k=3)
 
     prompt =f"""[Identity]
-    당신은 소득세법 전문가입니다.
+    당신은 HR 챗봇 전문가입니다.
     Context를 참고하여 사용자의 질문에 답해주세요
 
     [Context]
