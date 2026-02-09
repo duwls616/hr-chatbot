@@ -11,10 +11,6 @@ router = APIRouter(prefix="/chat")
 class ChatbotRequest(BaseModel):
     query: str
 
-@router.get("/")
-def chat_api(q: str):
-    return chat_invoke(q)
-
 @router.get("/embedding")
 def embedding_api():
     return get_embedding()

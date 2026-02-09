@@ -25,7 +25,7 @@ def get_chatbot_response(user_query: str) -> str:
     """
     try:
         # 에이전트 실행
-        response = agent.invoke({"messages": user_query}) # Use agent_executor.invoke
+        response = agent.invoke({"messages": user_query}) # Use agent.invoke
         return response["output"]
     except Exception as e:
         return f"죄송합니다. 챗봇 처리 중 오류가 발생했습니다: {e}"
@@ -46,5 +46,10 @@ if __name__ == "__main__":
     print("\n--- 테스트 3: 문서 갱신 요청 ---")
     res3 = get_chatbot_response("문서 갱신해줘.")
     print("에이전트 응답:", res3)
+
+    # 테스트 4: RAG 질문
+    print("\n--- 테스트 4: RAG 질문 ---")
+    res4 = get_chatbot_response("소득세 관련 질문이 있어요.")
+    print("에이전트 응답:", res4)
 
     print("\n--- 챗봇 에이전트 테스트 완료 ---")
